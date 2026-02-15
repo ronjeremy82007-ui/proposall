@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Promise of Forever 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background: #fff0f3; color: #4a4a4a; overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- INTRO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069');
+            background-size: cover; background-position: center; color: white;
+        }
+
+        .hero h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; margin: 0; }
+        .scroll-hint { margin-top: 20px; animation: bounce 2s infinite; font-size: 0.9rem; }
+
+        /* --- STORY SECTION --- */
+        .story-section { padding: 80px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .story-card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 50px; }
+        .highlight { color: #d6336c; font-weight: 600; font-family: 'Dancing Script', cursive; font-size: 2rem; }
+
+        /* --- THE BIG QUESTION --- */
+        #proposal-view {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; background: white;
+        }
+
+        .ring-box { font-size: 80px; margin-bottom: 20px; animation: pulse 2s infinite; }
+        .question { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #d6336c; text-align: center; padding: 0 20px; }
+
+        .btn-container { display: flex; gap: 30px; margin-top: 50px; position: relative; width: 100%; justify-content: center; height: 100px; }
+        .btn {
+            padding: 15px 40px; border-radius: 50px; border: none; font-size: 1.2rem;
+            font-weight: 600; cursor: pointer; transition: transform 0.2s;
+        }
+        #yesBtn { background: #d6336c; color: white; box-shadow: 0 5px 15px rgba(214, 51, 108, 0.4); }
+        #noBtn { background: #888; color: white; position: absolute; }
+
+        /* --- SUCCESS VIEW --- */
+        #success-view { display: none; text-align: center; padding: 50px; }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>To My Forever...</h1>
+        <p>From 2 months of "Us" to a lifetime of "We"</p>
+        <div class="scroll-hint">Scroll down for a story 📜</div>
+    </div>
+
+    <div class="story-section">
+        <div class="story-card">
+            <p>Two months ago, we started as a "Yes" to a date at Inorbit.</p>
+            <p class="highlight">Then it became "Yes" to being together.</p>
+        </div>
+        <div class="story-card">
+            <p>Through the laughs, the late-night playlists, and even our first misunderstanding...</p>
+            <p class="highlight">My heart only grew surer of one thing.</p>
+        </div>
+        <div class="story-card">
+            <p>I don't want to just be your boyfriend, your Gulaam, or your protector.</p>
+            <p class="highlight">I want to be your home.</p>
+        </div>
+    </div>
+
+    <div id="proposal-view">
+        <div class="ring-box">💍</div>
+        <h2 class="question">Will you make me the luckiest man alive and marry me?</h2>
+        
+        <div class="btn-container">
+            <button id="yesBtn" class="btn" onclick="celebrateYes()">YES!</button>
+            <button id="noBtn" class="btn" onmouseover="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div id="success-view">
+        <h1 class="highlight" style="font-size: 5rem;">She said YES! ❤️</h1>
+        <p style="font-size: 1.5rem;">The Gulaam has officially become the Groom.</p>
+        <div style="font-size: 80px;">🥂✨👰‍♀️🤵‍♂️</div>
+    </div>
+
+    <script>
+        // FUNCTION TO MOVE THE NO BUTTON (Escape Logic)
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.btn-container');
+            
+            // Generate random positions within the visible container area
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        // FUNCTION FOR THE BIG YES
+        function celebrateYes() {
+            // Hide proposal, show success
+            document.getElementById('proposal-view').style.display = 'none';
+            document.querySelector('.story-section').style.display = 'none';
+            document.querySelector('.hero').style.display = 'none';
+            
+            document.getElementById('success-view').style.display = 'block';
+            document.body.style.background = '#fff';
+
+            // Infinite Heart Confetti
+            var end = Date.now() + (15 * 1000);
+            var colors = ['#ff69b4', '#d6336c', '#ff0000'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
